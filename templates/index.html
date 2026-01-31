@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ATS Resume Analyzer</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: #1e293b;
+    width: 720px;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+h1 {
+    margin: 0;
+    color: #f8fafc;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-top: 18px;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #334155;
+    color: white;
+}
+
+input[type="file"] {
+    margin-top: 8px;
+    color: white;
+}
+
+button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+.result {
+    margin-top: 35px;
+    padding: 25px;
+    border-radius: 12px;
+    background: #111827;
+    border: 1px solid #374151;
+    color: #f1f5f9;
+}
+
+.badge {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.low {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.medium {
+    background: #78350f;
+    color: #fde68a;
+}
+
+.high {
+    background: #14532d;
+    color: #bbf7d0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📄 ATS Resume Tracking System</h1>
+    <p class="subtitle">Machine Learning Based Resume Screening Tool</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Job Description</label>
+        <textarea name="job_desc" rows="6" required>{{ job_desc }}</textarea>
+
+        <label>Upload Resume (PDF)</label>
+        <input type="file" name="resume" accept=".pdf" required>
+
+        <button type="submit">Analyze Resume</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>📊 Analysis Result</h2>
+
+        <p><strong>Best Matched Role:</strong> {{ category }}</p>
+        <p><strong>Match Percentage:</strong> {{ match_percentage }}%</p>
+
+        <div class="badge
+            {% if match_percentage >= 75 %}
+                high
+            {% elif match_percentage >= 50 %}
+                medium
+            {% else %}
+                low
+            {% endif %}
+        ">
+            {{ message }}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
